@@ -16,6 +16,30 @@ export interface Talk {
 
 export const talks: Talk[] = [
   {
+    title: "Ein Array ist kein Gedächtnis",
+    event: "Mastering AI",
+    location: "Karlsruhe, Germany",
+    date: "2027-04-28",
+    abstract: `Beim Bau von Agenten ist es sehr verlockend, das Messages-Array zum Abspeichern aller Informationen zu benutzen. Und das funktioniert für Prototypen. Doch mit echten Nutzern wird das Transkript zum Heuhaufen und der Agent findet die wichtigen Details trotzdem nicht.
+
+Das Problem ist nicht die Größe des Gedächtnisses. Es ist, dass es nur eins gibt. Echte Agenten brauchen zwei: ein Kurzzeitgedächtnis fürs Gespräch und ein Langzeitgedächtnis für den Menschen, mit wenigen verdichteten Fakten, die Sessions, Kanäle und Neustarts überleben. Wer beides mischt, vergisst das Wichtige und schleppt das Unwichtige mit.
+
+Dieser Talk zeigt, wo die Trennlinie verläuft und wie man Agenten mit einem Langzeitgedächtnis baut.`,
+    tags: ["AI", "Agents", "Memory", "LLM"],
+    language: "de",
+  },
+  {
+    title: "The Weekly Developer Show: TBD",
+    event: "WeAreDevelopers LIVE",
+    eventUrl: "https://www.youtube.com/watch?v=leN_W3ZEj6Q",
+    location: "Online",
+    date: "2026-12-02",
+    abstract: "Join us for a lively chat as we dive into conference stories, developer swag, remote work, AI voice agents, and a live coding demo! A weekly developer show covering the latest trends in development, AI technologies, and real-world developer experiences.",
+    recordingUrl: "TBD",
+    tags: ["AI", "Twilio"],
+    language: "en",
+  },
+  {
     title: "The Call Ended. The Conversation Didn't: Voice and Text Agents in One Thread",
     event: "LeadDev Berlin 2026",
     eventUrl: "https://leaddev.com/leaddev-berlin/",

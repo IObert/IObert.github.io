@@ -17,7 +17,7 @@ export const coding: Coding[] = [
     techStack: ["Next.js", "Node.js", "Twilio", "OpenAI", "Azure Blob Storage"],
     status: "active",
     role: ["creator", "maintainer"],
-    githubUrl: "https://github.com/IObert/portrait-studio",
+    githubUrl: "https://github.com/twilio-samples/portrait-studio",
     tags: ["AI", "Portraits", "Events", "WhatsApp", "SMS"],
   },
   {
@@ -27,7 +27,7 @@ export const coding: Coding[] = [
     techStack: ["Next.js", "Twilio Verify", "Twilio Sync", "Twilio Paste", "igloohome"],
     status: "active",
     role: ["maintainer"],
-    githubUrl: "https://github.com/IObert/twilio-verify-lockboxes",
+    githubUrl: "https://github.com/twilio-samples/verify-wordlock",
     tags: ["Events", "Gamification", "Identity Verification", "IoT"],
   },
   {
