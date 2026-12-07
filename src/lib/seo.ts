@@ -1,3 +1,5 @@
+import { profile, socialLinks } from "@/data/profile";
+
 export const SITE_URL = "https://iobert.me";
 export const SOCIAL_IMAGE = `${SITE_URL}/card.png`;
 
@@ -6,7 +8,26 @@ export interface PageMeta {
   path: string;
   title: string;
   description: string;
+  /** Structured data (schema.org) for this page, written as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
 }
+
+/** schema.org Person, using only facts that are visible on the home page. */
+export const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.jobTitle,
+  worksFor: { "@type": "Organization", name: profile.employer },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.city,
+    addressCountry: profile.countryCode,
+  },
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}${profile.portrait}`,
+  sameAs: socialLinks.map((link) => link.url),
+};
 
 /**
  * Metadata for every route. The prerender script writes these into each
@@ -18,7 +39,8 @@ export const PAGES = {
     path: "/",
     title: "Marius Obert - Developer, Speaker, Writer",
     description:
-      "Developer Evangelist, Web Developer, Speaker, and Author. Building great software and sharing knowledge.",
+      "Marius Obert is a Developer Evangelist at Twilio in Munich. He builds AI agents for voice and messaging and teaches developers how to do it.",
+    jsonLd: PERSON_JSON_LD,
   },
   speaking: {
     path: "/speaking",
@@ -49,6 +71,11 @@ export const NOT_FOUND_PAGE: PageMeta = {
 /** Routes that get their own prerendered HTML file. */
 export const PRERENDERED_PAGES: PageMeta[] = Object.values(PAGES);
 
+/** JSON for a <script type="application/ld+json">, safe to inline in HTML. */
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function canonicalUrl(meta: PageMeta): string {
   return meta.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${meta.path}`;
 }
@@ -78,5 +105,8 @@ export function renderHeadTags(meta: PageMeta, { indexable = true } = {}): strin
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
   ];
+  if (meta.jsonLd) {
+    tags.push(`<script type="application/ld+json" id="ld-json">${serializeJsonLd(meta.jsonLd)}</script>`);
+  }
   return tags.join("\n    ");
 }

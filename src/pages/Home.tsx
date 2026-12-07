@@ -2,8 +2,8 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SocialIcons } from "@/components/SocialIcons";
-import { Mail, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { BookOpen, Code, ExternalLink, Mail, MapPin, Mic } from "lucide-react";
+import { highlights, type Highlight } from "@/data/highlights";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PAGES } from "@/lib/seo";
 import {
@@ -12,6 +12,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useState } from "react";
+
+const highlightIcons: Record<Highlight["kind"], typeof Code> = {
+  Project: Code,
+  Talk: Mic,
+  Book: BookOpen,
+};
 
 export default function Home() {
   usePageMeta(PAGES.home);
@@ -102,28 +108,35 @@ export default function Home() {
 
             {/* Bio */}
             <p className="text-center text-muted-foreground mb-8 leading-relaxed">
-              My passion is exploring the latest communication technologies
-              &mdash; and, even more, sharing my knowledge and learning from
-              others. Originally from the
-              <Link target="_blank" to="https://www.twitch.tv/blackforest_wildlife"> Black Forest </Link>
-              in Germany, I started my software development career as a UI
-              developer in Silicon Valley, where I discovered my love for web
-              technologies, especially JavaScript and the entire Node.js
-              ecosystem.
-            </p>  <p className="text-center text-muted-foreground mb-8 leading-relaxed">
-              After countless creative (and sometimes
+              I build AI agents for voice and messaging, and teach developers how
+              to do it. I'm a Developer Evangelist at Twilio, based in Munich.
+            </p>
+            <p className="text-center text-muted-foreground mb-8 leading-relaxed">
+              Before that, I spent ten years at SAP, where I got deep into
+              enterprise frontend development and co-wrote a book about it. Along
+              the way, I worked as a UI developer in Silicon Valley, fell for
+              JavaScript and Node.js, and survived countless{" "}
               <a
                 href="https://giphy.com/gifs/frustrated-annoyed-programming-yYSSBtDgbbRzq"
                 target="_blank"
                 rel="noopener noreferrer"
-              > <em>frustrating</em></a>) battles with CSS, I relocated to Munich, where I now work as a
-              Developer Evangelist at Twilio. In this role, I inspire and empower
-              developers around the world to build AI-infused apps with
-              outstanding customer engagement. I've also spent nearly a decade
-              working on enterprise frontend development and even wrote a book on
-              the topic.
-            </p>  <p className="text-center text-muted-foreground mb-8 leading-relaxed">
-              Whether on stage, in workshops, or through hands-on prototypes, I love exchanging ideas with fellow developers and pushing the boundaries of what's possible. When I'm not doing that, I dive into the world of Web 3.0 and AI — always on the lookout for the next exciting technology.
+              >
+                battles with CSS
+              </a>
+              .
+            </p>
+            <p className="text-center text-muted-foreground mb-8 leading-relaxed">
+              I'm originally from the{" "}
+              <a
+                href="https://www.twitch.tv/blackforest_wildlife"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Black Forest
+              </a>
+              . On stage, in workshops or through hands-on prototypes, I love
+              exchanging ideas with other developers and finding out what new
+              technology can really do.
             </p>
 
             {/* Social Icons */}
@@ -146,6 +159,47 @@ export default function Home() {
         {/* Decorative Elements */}
         <div className="absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t from-background to-transparent" />
       </section>
+
+      {/* Highlights */}
+      {highlights.length > 0 && (
+        <section className="pb-16 md:pb-24" aria-labelledby="highlights-heading">
+          <div className="container">
+            <h2 id="highlights-heading" className="text-2xl md:text-3xl font-bold text-center mb-8">
+              Highlights
+            </h2>
+            <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+              {highlights.map((item) => {
+                const Icon = highlightIcons[item.kind];
+                // Everything opens in a new tab except a link to another page
+                // of this site (slides are PDFs, so they open in a new tab too).
+                const newTab = !/^\/[a-z-]*$/.test(item.url);
+                return (
+                  <Card key={item.kind} className="flex flex-col p-6 hover-lift">
+                    <div className="flex items-center gap-2 mb-3 text-xs font-medium text-primary uppercase tracking-wider">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      {item.kind}
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                    <div className="flex-1 mb-4">
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                        {item.detail}
+                      </p>
+                    </div>
+                    <a
+                      href={item.url}
+                      {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline mt-auto"
+                    >
+                      {item.linkLabel}
+                      {newTab && <ExternalLink className="w-4 h-4" aria-hidden="true" />}
+                    </a>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
     </Layout>
   );
 }

@@ -210,7 +210,7 @@ Whether you lead a team that ships agents or are about to start, you'll leave kn
     event: "CodeBuzz",
     eventUrl: "https://events.summit-community.de/event/codebuzz-2026/",
     location: "Leipzig, Germany",
-    date: "2025-6-05",
+    date: "2025-06-05",
     abstract: "Chat-basierte KI machte Mensch-KI-Interaktion massentauglich, doch Nutzer brauchen mehr als ein Textfeld. Menschen wünschen sich verschiedene Interfaces, die sich natürlich anfühlen – etwa Sprachinterfaces für freihändige Situationen oder wenn kein Smartphone zur Verfügung steht.\n\nWie schaffen wir KI-Erlebnisse, die über den Chat hinausgehen? Diese Session beleuchtet den Übergang zu natürlich wirkenden Gesprächen mit OpenAIs Realtime-API und weiteren Tools. Wir diskutieren die Herausforderungen beim Aufbau von Low-Latency-Bots und wie Sie eine solche Echtzeit-KI nahtlos in Kommunikationsplattformen integrieren können, um die KI jenseits von Chat Anwendungen zu nutzen.",
     language: "de",
     tags: ["KI", "Echtzeit", "Low-Latency", "Bots", "Interaktive Interfaces"],

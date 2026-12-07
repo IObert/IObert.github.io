@@ -8,11 +8,15 @@ import { Calendar, MapPin, Play, Mail, Search, ChevronDown, ChevronUp, FileText 
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PAGES } from "@/lib/seo";
 import { useState, useMemo } from "react";
+import { useToday } from "@/hooks/useToday";
+import { SpeakerBio } from "@/components/SpeakerBio";
+import type { Talk } from "@/data/talks";
 
 export default function Speaking() {
   usePageMeta(PAGES.speaking);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedTalks, setExpandedTalks] = useState<Set<string>>(new Set());
+  const today = useToday();
 
   const sortedTalks = useMemo(() => {
     let filtered = [...talks].sort((a, b) => 
@@ -111,6 +115,122 @@ export default function Speaking() {
     return `${import.meta.env.BASE_URL}${normalizedPath}`;
   };
 
+  // Talks are dated "YYYY-MM-DD"; a talk is upcoming through the day it happens.
+  const upcomingTalks = sortedTalks.filter((talk) => talk.date >= today).reverse();
+  const pastTalks = sortedTalks.filter((talk) => talk.date < today);
+
+  const renderTalkCard = (talk: Talk, index: number) => (
+    <Card 
+      key={`${talk.title}-${talk.date}`}
+      className="flex flex-col p-6 hover-lift animate-fade-in-up"
+      style={{ animationDelay: `${index * 100}ms` }}
+    >
+      {/* Conference & Language */}
+      <div className="flex items-center justify-between mb-2">
+        {talk.eventUrl ? (
+          <a
+            href={talk.eventUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-medium text-primary uppercase tracking-wider hover:underline"
+          >
+            {talk.event}
+          </a>
+        ) : (
+          <span className="text-xs font-medium text-primary uppercase tracking-wider">
+            {talk.event}
+          </span>
+        )}
+        <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-border bg-muted text-muted-foreground ml-2">
+          {talk.language === "en" ? "🇬🇧 EN" : "🇩🇪 DE"}
+        </span>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-lg font-semibold mt-2 mb-3 line-clamp-2">
+        {talk.title}
+      </h3>
+
+      {/* Location & Date */}
+      <div className="space-y-1 mb-3">
+        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+          <MapPin className="w-3 h-3 flex-shrink-0" />
+          <span className="line-clamp-1">{talk.location}</span>
+        </div>
+        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+          <Calendar className="w-3 h-3 flex-shrink-0" />
+          <span>{formatDate(talk.date)}</span>
+        </div>
+      </div>
+
+      {/* Abstract */}
+      <div className="mb-4 flex-1">
+        <p 
+          className={`text-sm text-muted-foreground leading-relaxed whitespace-pre-line ${
+            expandedTalks.has(getTalkId(talk)) ? '' : 'line-clamp-3'
+          }`}
+        >
+          {talk.abstract}
+        </p>
+        {isAbstractLong(talk.abstract) && (
+          <button
+            onClick={() => toggleExpanded(getTalkId(talk))}
+            className="inline-flex items-center gap-1 mt-2 text-sm text-primary font-medium hover:underline focus:outline-hidden"
+          >
+            {expandedTalks.has(getTalkId(talk)) ? (
+              <>
+                <ChevronUp className="w-4 h-4" />
+                Read less
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-4 h-4" />
+                Read more
+              </>
+            )}
+          </button>
+        )}
+      </div>
+
+      {/* Tags */}
+      <div className="flex flex-wrap gap-1 mb-4">
+        {talk.tags.slice(0, 3).map((tag) => (
+          <Tag key={tag} size="sm">{tag}</Tag>
+        ))}
+      </div>
+
+      {/* Links */}
+      {(talk.recordingUrl || talk.slidesPath) && (
+        <div className="mt-auto pt-4 border-t border-border">
+          <div className="flex flex-col gap-2">
+            {talk.recordingUrl && (
+              <a
+                href={talk.recordingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
+              >
+                <Play className="w-4 h-4" />
+                {talk.isPodcast ? "Listen to podcast" : "Watch Recording"}
+              </a>
+            )}
+            {talk.slidesPath && (
+              <a
+                href={getSlidesUrl(talk.slidesPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
+              >
+                <FileText className="w-4 h-4" />
+                View Slides
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+
   return (
     <Layout>
       
@@ -130,6 +250,7 @@ export default function Speaking() {
                 Invite Me to Speak
               </a>
             </Button>
+            <SpeakerBio />
           </div>
         </div>
       </section>
@@ -156,120 +277,25 @@ export default function Speaking() {
             </div>
           </div>
 
-          {/* Talks Grid */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sortedTalks.map((talk, index) => (
-              <Card 
-                key={`${talk.title}-${talk.date}`}
-                className="flex flex-col p-6 hover-lift animate-fade-in-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                {/* Conference & Language */}
-                <div className="flex items-center justify-between mb-2">
-                  {talk.eventUrl ? (
-                    <a
-                      href={talk.eventUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-medium text-primary uppercase tracking-wider hover:underline"
-                    >
-                      {talk.event}
-                    </a>
-                  ) : (
-                    <span className="text-xs font-medium text-primary uppercase tracking-wider">
-                      {talk.event}
-                    </span>
-                  )}
-                  <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-border bg-muted text-muted-foreground ml-2">
-                    {talk.language === "en" ? "🇬🇧 EN" : "🇩🇪 DE"}
-                  </span>
-                </div>
+          {/* Upcoming talks, soonest first */}
+          {upcomingTalks.length > 0 && (
+            <>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Upcoming</h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
+                {upcomingTalks.map(renderTalkCard)}
+              </div>
+            </>
+          )}
 
-                {/* Title */}
-                <h3 className="text-lg font-semibold mt-2 mb-3 line-clamp-2">
-                  {talk.title}
-                </h3>
-
-                {/* Location & Date */}
-                <div className="space-y-1 mb-3">
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <MapPin className="w-3 h-3 flex-shrink-0" />
-                    <span className="line-clamp-1">{talk.location}</span>
-                  </div>
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Calendar className="w-3 h-3 flex-shrink-0" />
-                    <span>{formatDate(talk.date)}</span>
-                  </div>
-                </div>
-
-                {/* Abstract */}
-                <div className="mb-4 flex-1">
-                  <p 
-                    className={`text-sm text-muted-foreground leading-relaxed whitespace-pre-line ${
-                      expandedTalks.has(getTalkId(talk)) ? '' : 'line-clamp-3'
-                    }`}
-                  >
-                    {talk.abstract}
-                  </p>
-                  {isAbstractLong(talk.abstract) && (
-                    <button
-                      onClick={() => toggleExpanded(getTalkId(talk))}
-                      className="inline-flex items-center gap-1 mt-2 text-sm text-primary font-medium hover:underline focus:outline-hidden"
-                    >
-                      {expandedTalks.has(getTalkId(talk)) ? (
-                        <>
-                          <ChevronUp className="w-4 h-4" />
-                          Read less
-                        </>
-                      ) : (
-                        <>
-                          <ChevronDown className="w-4 h-4" />
-                          Read more
-                        </>
-                      )}
-                    </button>
-                  )}
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {talk.tags.slice(0, 3).map((tag) => (
-                    <Tag key={tag} size="sm">{tag}</Tag>
-                  ))}
-                </div>
-
-                {/* Links */}
-                {(talk.recordingUrl || talk.slidesPath) && (
-                  <div className="mt-auto pt-4 border-t border-border">
-                    <div className="flex flex-col gap-2">
-                      {talk.recordingUrl && (
-                        <a
-                          href={talk.recordingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
-                        >
-                          <Play className="w-4 h-4" />
-                          {talk.isPodcast ? "Listen to podcast" : "Watch Recording"}
-                        </a>
-                      )}
-                      {talk.slidesPath && (
-                        <a
-                          href={getSlidesUrl(talk.slidesPath)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
-                        >
-                          <FileText className="w-4 h-4" />
-                          View Slides
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </Card>
-            ))}
-          </div>
+          {/* Past talks, newest first */}
+          {pastTalks.length > 0 && (
+            <>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">Past</h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {pastTalks.map(renderTalkCard)}
+              </div>
+            </>
+          )}
         </div>
       </section>
     </Layout>

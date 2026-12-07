@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { canonicalUrl, type PageMeta } from "@/lib/seo";
+import { canonicalUrl, serializeJsonLd, type PageMeta } from "@/lib/seo";
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -26,5 +26,18 @@ export function usePageMeta(meta: PageMeta) {
     setMeta("name", "twitter:description", meta.description);
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = canonicalUrl(meta);
+
+    let ldJson = document.getElementById("ld-json");
+    if (meta.jsonLd) {
+      if (!ldJson) {
+        ldJson = document.createElement("script");
+        ldJson.id = "ld-json";
+        ldJson.setAttribute("type", "application/ld+json");
+        document.head.appendChild(ldJson);
+      }
+      ldJson.textContent = serializeJsonLd(meta.jsonLd);
+    } else {
+      ldJson?.remove();
+    }
   }, [meta]);
 }
