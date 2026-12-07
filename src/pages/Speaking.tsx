@@ -5,10 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Tag } from "@/components/Tag";
 import { talks } from "@/data/talks";
 import { Calendar, MapPin, Play, Mail, Search, ChevronDown, ChevronUp, FileText } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { PAGES } from "@/lib/seo";
 import { useState, useMemo } from "react";
 
 export default function Speaking() {
+  usePageMeta(PAGES.speaking);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedTalks, setExpandedTalks] = useState<Set<string>>(new Set());
 
@@ -75,10 +77,13 @@ export default function Speaking() {
   }, [searchQuery]);
 
   const formatDate = (dateString: string) => {
+    // Dates are "YYYY-MM-DD" (parsed as UTC midnight). Format in UTC so every
+    // timezone shows the same day and the prerendered HTML matches the browser.
     return new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
   };
 
@@ -108,10 +113,6 @@ export default function Speaking() {
 
   return (
     <Layout>
-      <Helmet>
-        <title>Speaking - Marius Obert</title>
-        <meta name="description" content="Past speaking engagements and conference talks by Marius Obert. Available for keynotes, workshops, and technical sessions." />
-      </Helmet>
       
       {/* Hero Banner */}
       <section className="relative py-16 md:py-24 overflow-hidden">

@@ -2,8 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
+import { BrowserRouter, StaticRouter, Routes, Route } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useMidnightMode, displayConsoleArt } from "@/hooks/useEasterEggs";
 import { useEffect } from "react";
@@ -35,19 +34,28 @@ function AppContent() {
   );
 }
 
-const App = () => (
+interface AppProps {
+  /** Render for this URL without a browser (used by the prerenderer). */
+  location?: string;
+}
+
+const App = ({ location }: AppProps) => (
   <ErrorBoundary>
-    <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        {location === undefined ? (
           <BrowserRouter>
             <AppContent />
           </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
-    </HelmetProvider>
+        ) : (
+          <StaticRouter location={location}>
+            <AppContent />
+          </StaticRouter>
+        )}
+      </TooltipProvider>
+    </QueryClientProvider>
   </ErrorBoundary>
 );
 

@@ -4,7 +4,8 @@ import { Card } from "@/components/ui/card";
 import { SocialIcons } from "@/components/SocialIcons";
 import { Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { PAGES } from "@/lib/seo";
 import {
   Tooltip,
   TooltipContent,
@@ -13,14 +14,11 @@ import {
 import { useState } from "react";
 
 export default function Home() {
+  usePageMeta(PAGES.home);
   const [profileBrightness, setProfileBrightness] = useState(1);
   const [isFlipping, setIsFlipping] = useState(false);
   return (
     <Layout>
-      <Helmet>
-        <title>Marius Obert - Developer, Speaker, Writer</title>
-        <meta name="description" content="Developer Evangelist, Web Developer, Speaker, and Author. Building great software and sharing knowledge." />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden">

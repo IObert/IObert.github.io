@@ -4,17 +4,9 @@ import { useEffect, useState, useRef } from "react";
 import { toast } from "@/hooks/use-toast";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  });
   const [discoMode, setDiscoMode] = useState(false);
   const toggleCountRef = useRef(0);
   const toggleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
 
   useEffect(() => {
     if (discoMode) {
@@ -131,15 +123,10 @@ export function ThemeToggle() {
       }, 5000);
     }
 
-    // Normal theme toggle
-    setIsDark(!isDark);
-    if (isDark) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    }
+    // Normal theme toggle. The initial theme is applied by an inline script in
+    // index.html before the page paints, so the class is the source of truth.
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
   };
 
   return (
@@ -148,13 +135,12 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       className={`rounded-full hover:bg-secondary ${discoMode ? 'animate-spin' : ''}`}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label="Toggle dark mode"
     >
-      {isDark ? (
-        <Sun className="h-5 w-5 text-foreground" />
-      ) : (
-        <Moon className="h-5 w-5 text-foreground" />
-      )}
+      {/* Both icons are rendered and CSS picks one, so the prerendered HTML
+          matches whatever theme the visitor has. */}
+      <Sun className="hidden h-5 w-5 text-foreground dark:block" />
+      <Moon className="h-5 w-5 text-foreground dark:hidden" />
     </Button>
   );
 }

@@ -5,9 +5,11 @@ import { Input } from "@/components/ui/input";
 import { articles } from "@/data/articles";
 import { Calendar, ExternalLink, Search } from "lucide-react";
 import { useState, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { PAGES } from "@/lib/seo";
 
 export default function Writing() {
+  usePageMeta(PAGES.writing);
   const [searchQuery, setSearchQuery] = useState("");
 
   const sortedArticles = useMemo(() => {
@@ -52,19 +54,18 @@ export default function Writing() {
   }, [searchQuery]);
 
   const formatDate = (dateString: string) => {
+    // Dates are "YYYY-MM-DD" (parsed as UTC midnight). Format in UTC so every
+    // timezone shows the same day and the prerendered HTML matches the browser.
     return new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
   };
 
   return (
     <Layout>
-      <Helmet>
-        <title>Writing - Marius Obert</title>
-        <meta name="description" content="Articles and blog posts by Marius Obert about web development, TypeScript, React, and software engineering." />
-      </Helmet>
       
       {/* Header */}
       <section className="py-16 md:py-24">

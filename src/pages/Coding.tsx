@@ -5,15 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/Tag";
 import { coding } from "@/data/coding";
 import { ExternalLink, CheckCircle, Archive, User } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { PAGES } from "@/lib/seo";
 
 export default function Coding() {
+  usePageMeta(PAGES.coding);
   return (
     <Layout>
-      <Helmet>
-        <title>Coding Projects - Marius Obert</title>
-        <meta name="description" content="Open source projects and side projects by Marius Obert. Developer tools, React components, and more." />
-      </Helmet>
       
       {/* Header */}
       <section className="py-16 md:py-24">

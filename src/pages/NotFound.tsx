@@ -4,9 +4,11 @@ import { Card } from "@/components/ui/card";
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Home, Search } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { NOT_FOUND_PAGE } from "@/lib/seo";
 
 const NotFound = () => {
+  usePageMeta(NOT_FOUND_PAGE);
   const location = useLocation();
 
   useEffect(() => {
@@ -15,10 +17,6 @@ const NotFound = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>404 - Page Not Found | Marius Obert</title>
-        <meta name="description" content="The page you're looking for doesn't exist." />
-      </Helmet>
       
       <div className="flex min-h-[60vh] items-center justify-center py-12">
         <Card className="max-w-md mx-auto p-8 text-center">

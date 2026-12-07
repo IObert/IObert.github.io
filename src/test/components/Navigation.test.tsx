@@ -34,7 +34,7 @@ describe("Navigation", () => {
 
   it("renders theme toggle button", () => {
     renderNavigation();
-    const themeButtons = screen.getAllByLabelText(/switch to (light|dark) mode/i);
+    const themeButtons = screen.getAllByLabelText(/toggle dark mode/i);
     expect(themeButtons.length).toBeGreaterThan(0);
     expect(themeButtons[0]).toBeInTheDocument();
   });

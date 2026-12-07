@@ -1,17 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
 
 describe("NotFound Page", () => {
   const renderNotFoundPage = () => {
     return render(
-      <HelmetProvider>
-        <BrowserRouter>
-          <NotFound />
-        </BrowserRouter>
-      </HelmetProvider>
+      <BrowserRouter>
+        <NotFound />
+      </BrowserRouter>
     );
   };
 

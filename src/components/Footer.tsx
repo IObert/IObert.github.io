@@ -6,7 +6,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="container py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
+        {/* The prerendered year is the build year; the browser may differ. */}
+        <p className="text-sm text-muted-foreground" suppressHydrationWarning>
           © {currentYear} Marius Obert. All rights reserved.
         </p>
         <SocialIcons iconSize={18} />
