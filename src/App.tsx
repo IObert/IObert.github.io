@@ -6,6 +6,7 @@ import { BrowserRouter, StaticRouter, Routes, Route } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useMidnightMode, displayConsoleArt } from "@/hooks/useEasterEggs";
 import { useEffect } from "react";
+import { installConsoleShell } from "@/lib/consoleShell";
 import Home from "./pages/Home";
 import Speaking from "./pages/Speaking";
 import Writing from "./pages/Writing";
@@ -18,8 +19,9 @@ function AppContent() {
   useMidnightMode();
 
   useEffect(() => {
-    // Display console art on mount
+    // Display console art on mount, and the terminal commands it mentions
     displayConsoleArt();
+    installConsoleShell();
   }, []);
 
   return (

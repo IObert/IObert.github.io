@@ -78,6 +78,8 @@ export function displayConsoleArt() {
     
     Welcome to the matrix... I mean, my website.
     
+    Type help and press Enter to browse this site like a terminal.
+
     Easter eggs you can try:
     - Hover over my profile pic (watch it fade & flip)
     - Hover over "Munich" for a surprise
