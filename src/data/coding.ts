@@ -48,7 +48,7 @@ export const coding: Coding[] = [
     status: "active",
     role: ["creator", "maintainer"],
     githubUrl: "https://github.com/twilio-samples/wheel-of-twilio",
-    tags: ["Twilio", "Gamification", "Events", "WhatsApp", "SMS"],
+    tags: ["Gamification", "Events", "WhatsApp", "SMS"],
   },
  
   {
@@ -59,7 +59,7 @@ export const coding: Coding[] = [
     status: "active",
     role: ["maintainer"],
     githubUrl: "https://github.com/twilio-labs/twilio-mixologist",
-    tags: ["Twilio", "Events", "WhatsApp", "SMS", "Coffee"],
+    tags: ["Events", "WhatsApp", "SMS", "Coffee"],
   },
   {
     title: "Sports Arbitrage Calculator",
@@ -123,7 +123,7 @@ export const coding: Coding[] = [
     status: "archived",
     role: ["creator"],
     githubUrl: "https://github.com/IObert/twilio-whatsapp-photo-guest-book",
-    tags: ["Twilio", "WhatsApp", "Wedding", "Photo Sharing"],
+    tags: ["WhatsApp", "Wedding", "Photo Sharing"],
   },
   {
     title: "Easy UI5 Generator",

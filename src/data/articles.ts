@@ -51,7 +51,7 @@ export const articles: Article[] = [
   {
     title: "SMS war gestern: Wie RCS das Messaging revolutioniert",
     date: "2025-07-29",
-    tags: ["RCS", "Messaging", "Messaging"],
+    tags: ["RCS", "Messaging"],
     externalUrl:
       "https://www.heise.de/hintergrund/SMS-war-gestern-Wie-RCS-das-Messaging-revolutioniert-10502013.html",
     publication: "heise",
