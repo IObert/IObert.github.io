@@ -39,7 +39,7 @@ export const articles: Article[] = [
     language: "de",
   },
   {
-    title: "SAP UI5 and SAP Fiori: Frameworks for Enterprise Developers",
+    title: "SAP UI Frameworks for Enterprise Developers: A Practical Guide",
     date: "2023-07-01",
     tags: ["SAP", "UI5", "Fiori", "Enterprise", "Book"],
     externalUrl:

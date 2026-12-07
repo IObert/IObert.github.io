@@ -17,7 +17,7 @@ export interface Highlight {
 export const HIGHLIGHT_TITLES = {
   project: "Portrait Studio",
   talk: "The Call Ended. The Conversation Didn't",
-  book: "SAP UI5 and SAP Fiori: Frameworks for Enterprise Developers",
+  book: "SAP UI Frameworks for Enterprise Developers: A Practical Guide",
 };
 
 function projectHighlight(): Highlight | undefined {
