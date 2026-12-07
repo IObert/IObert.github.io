@@ -11,19 +11,13 @@ describe("Tag Component", () => {
   it("applies default variant styling", () => {
     render(<Tag>Default</Tag>);
     const tag = screen.getByText("Default");
-    expect(tag).toHaveClass("bg-secondary");
+    expect(tag).toHaveClass("border-border", "text-muted-foreground");
   });
 
   it("applies primary variant styling", () => {
     render(<Tag variant="primary">Primary</Tag>);
     const tag = screen.getByText("Primary");
     expect(tag).toHaveClass("bg-primary/10", "text-primary");
-  });
-
-  it("applies accent variant styling", () => {
-    render(<Tag variant="accent">Accent</Tag>);
-    const tag = screen.getByText("Accent");
-    expect(tag).toHaveClass("bg-accent/10", "text-accent");
   });
 
   it("applies success variant styling", () => {

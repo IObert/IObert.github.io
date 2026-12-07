@@ -39,28 +39,28 @@ export function Navigation() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <CursorTrail enabled={cursorTrailEnabled} />
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
         <Link 
           to="/" 
           onClick={handleLogoClick}
-          className="text-xl font-bold tracking-tight hover:text-primary transition-colors"
+          className="text-lg font-medium text-primary transition-colors hover:text-foreground"
         >
-          <span className="gradient-text">MO</span>
+          MO
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 select-none">
+        <nav className="hidden md:flex items-center gap-2 select-none">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+              className={`px-3 py-2 text-sm transition-colors duration-200 ${
                 location.pathname === link.path
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  ? "text-foreground underline decoration-accent decoration-1 underline-offset-8"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {link.name}
@@ -68,7 +68,7 @@ export function Navigation() {
           ))}
           <a
             href="mailto:contact@iobert.me"
-            className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
+            className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
           >
             Contact
           </a>
@@ -102,9 +102,9 @@ export function Navigation() {
                 key={link.path}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`px-3 py-3 rounded-md text-sm transition-colors duration-200 ${
                   location.pathname === link.path
-                    ? "bg-primary text-primary-foreground"
+                    ? "text-foreground bg-secondary"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
@@ -113,7 +113,7 @@ export function Navigation() {
             ))}
             <a
               href="mailto:contact@iobert.me"
-              className="px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
+              className="px-3 py-3 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-200"
             >
               Contact
             </a>

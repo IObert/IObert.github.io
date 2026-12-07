@@ -19,7 +19,7 @@ export function SocialIcons({ className = "", iconSize = 20 }: SocialIconsProps)
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2 rounded-lg hover:bg-secondary"
+            className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2 rounded-md"
             aria-label={social.name}
           >
             <Icon size={iconSize} />

@@ -1,9 +1,10 @@
 import { Layout } from "@/components/Layout";
+import { Prompt } from "@/components/Prompt";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Home, Search } from "lucide-react";
+import { Home } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { NOT_FOUND_PAGE } from "@/lib/seo";
 
@@ -19,14 +20,15 @@ const NotFound = () => {
     <Layout>
       
       <div className="flex min-h-[60vh] items-center justify-center py-12">
-        <Card className="max-w-md mx-auto p-8 text-center">
-          <div className="mb-6">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-muted mb-4">
-              <Search className="w-10 h-10 text-muted-foreground" />
-            </div>
-            <h1 className="text-6xl font-bold mb-2 gradient-text">404</h1>
-            <p className="text-xl text-muted-foreground mb-2">Page Not Found</p>
-            <p className="text-sm text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+        <Card className="max-w-md mx-auto px-8 py-12 text-center">
+          <div className="mb-8">
+            <Prompt className="mb-4">
+              cat this-page
+              <span className="cursor-block" aria-hidden="true" />
+            </Prompt>
+            <h1 className="text-5xl text-primary mb-3">404</h1>
+            <p className="text-lg mb-2">Page Not Found</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">The page you're looking for doesn't exist or has been moved.</p>
           </div>
           
           <Button asChild size="lg" className="gap-2">

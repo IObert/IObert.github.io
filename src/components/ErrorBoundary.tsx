@@ -65,13 +65,13 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex flex-col items-center text-center">
               {/* Error Icon */}
               <div className="mb-6">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-destructive/10">
-                  <AlertTriangle className="w-10 h-10 text-destructive" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg border border-destructive/30 bg-destructive/10">
+                  <AlertTriangle className="w-8 h-8 text-destructive" />
                 </div>
               </div>
 
               {/* Error Message */}
-              <h1 className="text-3xl font-bold mb-3">Something went wrong</h1>
+              <h1 className="text-3xl mb-3">Something went wrong</h1>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 We encountered an unexpected error. This has been logged and we'll look into it.
                 You can try refreshing the page or returning to the home page.

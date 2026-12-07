@@ -3,117 +3,82 @@
 
 @utility container {
   margin-inline: auto;
-  padding-inline: 2rem;
-  @media (width >= 1400px) {
-    max-width: 1400px;
+  padding-inline: 1.5rem;
+  @media (width >= 1200px) {
+    max-width: 1200px;
   }
 }
 
-/* Bold Modern Design System - All colors in HSL */
-
+/*
+ * Sandstone: slate blue with the muted red of Black Forest sandstone.
+ * All colors are HSL channels so Tailwind opacity modifiers (bg-primary/10) work.
+ * The accent is only for small highlights ($ prompts, the cursor block, one
+ * underline). Buttons, links and surfaces use primary and the neutrals.
+ */
 @layer base {
   :root {
-    /* Deep navy base with electric blue accent */
-    --background: 220 20% 97%;
-    --foreground: 222 47% 11%;
+    --background: 30 15.4% 94.9%;          /* #F4F2F0 */
+    --foreground: 220 15% 15.7%;           /* #22262E */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
+    --card: 0 0% 100%;                     /* #FFFFFF */
+    --card-foreground: 220 15% 15.7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 220 15% 15.7%;
 
-    /* Electric blue primary */
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 214.3 31.5% 34.9%;          /* #3D5575 */
+    --primary-foreground: 0 0% 100%;       /* #FFFFFF */
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Quiet hover surface, a step darker than the background */
+    --secondary: 30 16.7% 90.6%;           /* #EBE7E3 */
+    --secondary-foreground: 220 15% 15.7%;
+    --muted: 30 16.7% 90.6%;
+    --muted-foreground: 219 10.3% 38%;     /* #575E6B */
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-
-    /* Coral accent */
-    --accent: 12 76% 61%;
+    --accent: 7.1 38.1% 43.7%;             /* #9A4F45 */
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    /* New, not part of the defined palette yet */
+    --success: 129.5 22% 39.2%;            /* #4E7A55 */
+    --success-foreground: 0 0% 100%;
+    --destructive: 3.2 71.3% 41%;          /* #B3261E */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 217 91% 60%;
+    --border: 27.3 13.9% 84.5%;            /* #DDD7D2 */
+    --input: 27.3 13.9% 84.5%;
+    --ring: 214.3 31.5% 34.9%;
 
-    --radius: 0.75rem;
-
-    /* Custom gradient backgrounds */
-    --gradient-start: 217 91% 60%;
-    --gradient-end: 280 87% 65%;
-    
-    /* Success color */
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
-
-    /* Sidebar */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217 91% 60%;
+    --radius: 0.5rem;
   }
 
   .dark {
-    /* Deep navy dark mode */
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    --background: 222.9 13.2% 10.4%;       /* #17191E */
+    --foreground: 30 13.6% 91.4%;          /* #ECE9E6 */
 
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 222 13.2% 14.9%;               /* #21242B */
+    --card-foreground: 30 13.6% 91.4%;
+    --popover: 222 13.2% 14.9%;
+    --popover-foreground: 30 13.6% 91.4%;
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
+    --primary: 215 44.1% 73.3%;            /* #9DB6D9 */
+    --primary-foreground: 222.9 13.2% 10.4%; /* #17191E */
 
-    /* Brighter electric blue for dark mode */
-    --primary: 217 91% 65%;
-    --primary-foreground: 222 47% 6%;
+    --secondary: 223.6 11.6% 18.6%;        /* #2A2D35 */
+    --secondary-foreground: 30 13.6% 91.4%;
+    --muted: 223.6 11.6% 18.6%;
+    --muted-foreground: 226.2 7.9% 67.6%;  /* #A6A9B3 */
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --accent: 10.3 50% 70.2%;              /* #D99A8D */
+    --accent-foreground: 222.9 13.2% 10.4%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    /* New, not part of the defined palette yet */
+    --success: 128.4 28.1% 65.1%;          /* #8DBF94 */
+    --success-foreground: 222.9 13.2% 10.4%;
+    --destructive: 356.1 82.6% 70.8%;      /* #F2777F */
+    --destructive-foreground: 222.9 13.2% 10.4%;
 
-    /* Coral accent */
-    --accent: 12 76% 61%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 217 91% 65%;
-
-    /* Custom gradient backgrounds */
-    --gradient-start: 217 91% 50%;
-    --gradient-end: 280 87% 55%;
-
-    /* Success color */
-    --success: 142 70% 45%;
-    --success-foreground: 0 0% 100%;
-
-    /* Sidebar */
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 217 91% 65%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 217 91% 65%;
+    --border: 225 10.5% 22.4%;             /* #33363F */
+    --input: 225 10.5% 22.4%;
+    --ring: 215 44.1% 73.3%;
   }
 }
 
@@ -122,41 +87,59 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    @apply font-medium;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
   }
 }
 
 @layer utilities {
-  .gradient-bg {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+  /* Cards that link somewhere: the border picks up the primary color. */
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-primary/50;
   }
 
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* Blinking accent cursor block, as at the end of a terminal prompt. */
+  .cursor-block {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.15em;
+    vertical-align: -0.15em;
+    background: hsl(var(--accent));
+    animation: cursor-blink 1.1s steps(1) infinite;
   }
 
-  .glass {
-    @apply bg-card/80 backdrop-blur-lg border border-border/50;
-  }
-
-  .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
-  }
-
-  .hover-glow {
-    @apply transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.4)];
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-block {
+      animation: none;
+    }
   }
 }
 
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
 
 .city {
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='72' viewport='0 0 100 100' style='fill:black;font-size:36px;'><text y='50%'>🦁</text></svg>")

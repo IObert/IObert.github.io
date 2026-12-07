@@ -1,5 +1,6 @@
 import { FaGithub as Github } from "react-icons/fa";
 import { Layout } from "@/components/Layout";
+import { Prompt } from "@/components/Prompt";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/Tag";
@@ -17,8 +18,9 @@ export default function Coding() {
       <section className="py-16 md:py-24">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center mb-12 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Coding Projects</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <Prompt className="mb-3">ls projects/</Prompt>
+            <h1 className="text-3xl md:text-4xl mb-4">Coding Projects</h1>
+            <p className="text-muted-foreground leading-relaxed">
               A collection of open source projects and side projects I've built. 
               From developer tools to web applications.
             </p>
@@ -29,7 +31,7 @@ export default function Coding() {
             {coding.map((project, index) => (
               <Card 
                 key={project.title}
-                className="flex flex-col p-6 hover-lift animate-fade-in-up"
+                className="flex flex-col p-6 card-hover animate-fade-in-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Status & Role Badges */}
@@ -38,23 +40,23 @@ export default function Coding() {
                     {project.status === "active" ? (
                       <>
                         <CheckCircle className="w-4 h-4 text-success" />
-                        <span className="text-xs font-medium text-success uppercase tracking-wider">Active</span>
+                        <span className="text-xs text-success uppercase tracking-wider">Active</span>
                       </>
                     ) : (
                       <>
                         <Archive className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Archived</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Archived</span>
                       </>
                     )}
                   </div>
                   <div className="flex items-center gap-1">
                     <User className="w-3 h-3 text-muted-foreground" />
-                    <span className="text-xs font-medium text-muted-foreground capitalize">{project.role.join(" & ")}</span>
+                    <span className="text-xs text-muted-foreground capitalize">{project.role.join(" & ")}</span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h2 className="text-xl font-semibold mb-2">{project.title}</h2>
+                <h2 className="text-lg mb-2">{project.title}</h2>
                 
                 {/* Description */}
                 <p className="text-muted-foreground text-sm mb-4 flex-1 leading-relaxed">

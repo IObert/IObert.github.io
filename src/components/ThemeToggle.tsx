@@ -134,13 +134,13 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className={`rounded-full hover:bg-secondary ${discoMode ? 'animate-spin' : ''}`}
+      className={`rounded-md text-muted-foreground hover:text-foreground ${discoMode ? 'animate-spin' : ''}`}
       aria-label="Toggle dark mode"
     >
       {/* Both icons are rendered and CSS picks one, so the prerendered HTML
           matches whatever theme the visitor has. */}
-      <Sun className="hidden h-5 w-5 text-foreground dark:block" />
-      <Moon className="h-5 w-5 text-foreground dark:hidden" />
+      <Sun className="hidden h-[18px] w-[18px] dark:block" />
+      <Moon className="h-[18px] w-[18px] dark:hidden" />
     </Button>
   );
 }

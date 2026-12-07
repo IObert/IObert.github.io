@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Prompt } from "@/components/Prompt";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/Tag";
 import { Input } from "@/components/ui/input";
@@ -71,8 +72,9 @@ export default function Writing() {
       <section className="py-16 md:py-24">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center mb-12 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Writing</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <Prompt className="mb-3">ls articles/</Prompt>
+            <h1 className="text-3xl md:text-4xl mb-4">Writing</h1>
+            <p className="text-muted-foreground leading-relaxed">
               Thoughts on web development, software engineering, and building great products. 
               Published across various platforms.
             </p>
@@ -87,7 +89,7 @@ export default function Writing() {
                 placeholder="Search articles by title, publication, tag, month, or year..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-12 text-base"
+                className="pl-12 h-12"
               />
               {searchQuery && (
                 <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-xs text-muted-foreground">
@@ -108,21 +110,21 @@ export default function Writing() {
                 className="group block animate-fade-in-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <Card className="h-full p-6 hover-lift hover-glow transition-all duration-300">
+                <Card className="h-full flex flex-col p-6 card-hover">
                   {/* Publication & Language Badges */}
                   <div className="flex items-center justify-between mb-2">
                     {article.publication && (
-                      <span className="text-xs font-medium text-primary uppercase tracking-wider">
+                      <span className="text-xs text-primary uppercase tracking-wider">
                         {article.publication}
                       </span>
                     )}
-                    <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-border bg-muted text-muted-foreground ml-auto">
-                      {article.language === "en" ? "🇬🇧 EN" : "🇩🇪 DE"}
+                    <span className="text-xs px-2 py-0.5 rounded border border-border text-muted-foreground ml-auto">
+                      {article.language === "en" ? "EN" : "DE"}
                     </span>
                   </div>
                   
                   {/* Title */}
-                  <h2 className="text-lg font-semibold mt-2 mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                  <h2 className="text-lg mt-2 mb-3 group-hover:text-primary transition-colors line-clamp-2">
                     {article.title}
                   </h2>
                   
@@ -140,7 +142,7 @@ export default function Writing() {
                   </div>
                   
                   {/* Read Link */}
-                  <div className="flex items-center gap-1 text-sm text-primary font-medium mt-auto">
+                  <div className="flex items-center gap-1 text-sm text-primary mt-auto group-hover:underline underline-offset-4">
                     {article.isBook ? "Buy book" : "Read article"}
                     <ExternalLink className="w-3 h-3" />
                   </div>

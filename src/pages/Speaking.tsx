@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Prompt } from "@/components/Prompt";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -122,7 +123,7 @@ export default function Speaking() {
   const renderTalkCard = (talk: Talk, index: number) => (
     <Card 
       key={`${talk.title}-${talk.date}`}
-      className="flex flex-col p-6 hover-lift animate-fade-in-up"
+      className="flex flex-col p-6 card-hover animate-fade-in-up"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       {/* Conference & Language */}
@@ -132,22 +133,22 @@ export default function Speaking() {
             href={talk.eventUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-primary uppercase tracking-wider hover:underline"
+            className="text-xs text-primary uppercase tracking-wider underline-offset-4 hover:underline"
           >
             {talk.event}
           </a>
         ) : (
-          <span className="text-xs font-medium text-primary uppercase tracking-wider">
+          <span className="text-xs text-primary uppercase tracking-wider">
             {talk.event}
           </span>
         )}
-        <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-border bg-muted text-muted-foreground ml-2">
-          {talk.language === "en" ? "🇬🇧 EN" : "🇩🇪 DE"}
+        <span className="text-xs px-2 py-0.5 rounded border border-border text-muted-foreground ml-2">
+          {talk.language === "en" ? "EN" : "DE"}
         </span>
       </div>
 
       {/* Title */}
-      <h3 className="text-lg font-semibold mt-2 mb-3 line-clamp-2">
+      <h3 className="text-lg mt-2 mb-3 line-clamp-2">
         {talk.title}
       </h3>
 
@@ -175,7 +176,7 @@ export default function Speaking() {
         {isAbstractLong(talk.abstract) && (
           <button
             onClick={() => toggleExpanded(getTalkId(talk))}
-            className="inline-flex items-center gap-1 mt-2 text-sm text-primary font-medium hover:underline focus:outline-hidden"
+            className="inline-flex items-center gap-1 mt-2 text-sm text-primary underline-offset-4 hover:underline focus:outline-hidden"
           >
             {expandedTalks.has(getTalkId(talk)) ? (
               <>
@@ -208,7 +209,7 @@ export default function Speaking() {
                 href={talk.recordingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
+                className="inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
               >
                 <Play className="w-4 h-4" />
                 {talk.isPodcast ? "Listen to podcast" : "Watch Recording"}
@@ -219,7 +220,7 @@ export default function Speaking() {
                 href={getSlidesUrl(talk.slidesPath)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline"
+                className="inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
               >
                 <FileText className="w-4 h-4" />
                 View Slides
@@ -235,16 +236,16 @@ export default function Speaking() {
     <Layout>
       
       {/* Hero Banner */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 gradient-bg opacity-10" />
-        <div className="container relative z-10">
+      <section className="pt-16 md:pt-24 pb-4">
+        <div className="container">
           <div className="max-w-3xl mx-auto text-center animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Speaking</h1>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            <Prompt className="mb-3">ls talks/</Prompt>
+            <h1 className="text-3xl md:text-4xl mb-4">Speaking</h1>
+            <p className="text-muted-foreground mb-8 leading-relaxed">
               I love sharing knowledge at conferences, meetups, and corporate events. 
               Available for keynotes, technical sessions, and hands-on workshops.
             </p>
-            <Button asChild size="lg" className="gap-2 hover-lift">
+            <Button asChild size="lg" className="gap-2">
               <a href="mailto:contact@iobert.me?subject=Speaking%20Inquiry">
                 <Mail className="w-4 h-4" />
                 Invite Me to Speak
@@ -267,7 +268,7 @@ export default function Speaking() {
                 placeholder="Search talks by title, conference, location, year, month, language, topic, or slides..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-12 text-base"
+                className="pl-12 h-12"
               />
               {searchQuery && (
                 <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-xs text-muted-foreground">
@@ -280,7 +281,7 @@ export default function Speaking() {
           {/* Upcoming talks, soonest first */}
           {upcomingTalks.length > 0 && (
             <>
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">Upcoming</h2>
+              <h2 className="text-xl md:text-2xl mb-6">Upcoming</h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
                 {upcomingTalks.map(renderTalkCard)}
               </div>
@@ -290,7 +291,7 @@ export default function Speaking() {
           {/* Past talks, newest first */}
           {pastTalks.length > 0 && (
             <>
-              <h2 className="text-2xl md:text-3xl font-bold mb-6">Past</h2>
+              <h2 className="text-xl md:text-2xl mb-6">Past</h2>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {pastTalks.map(renderTalkCard)}
               </div>
