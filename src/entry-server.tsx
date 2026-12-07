@@ -6,6 +6,7 @@ import { setRenderDate } from "./hooks/useToday";
 
 export { PRERENDERED_PAGES, NOT_FOUND_PAGE, SITE_URL, renderHeadTags } from "./lib/seo";
 export { localToday } from "./hooks/useToday";
+export { buildLatestFeed } from "./lib/latestFeed";
 
 /**
  * Render the app for one URL to static HTML (used by scripts/prerender.mjs).

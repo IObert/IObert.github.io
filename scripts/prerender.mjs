@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
 const serverDir = path.join(root, "dist-ssr");
 
-const { render, renderHeadTags, localToday, SITE_URL, PRERENDERED_PAGES, NOT_FOUND_PAGE } = await import(
+const { render, renderHeadTags, localToday, buildLatestFeed, SITE_URL, PRERENDERED_PAGES, NOT_FOUND_PAGE } = await import(
   pathToFileURL(path.join(serverDir, "entry-server.js")).href
 );
 
@@ -94,5 +94,13 @@ ${urls.join("\n")}
 `
 );
 console.log("generated dist/sitemap.xml");
+
+// latest.json: newest articles and upcoming talks, read daily by the GitHub
+// profile README (IObert/IObert) to update its sections.
+await writeFile(
+  path.join(distDir, "latest.json"),
+  JSON.stringify(buildLatestFeed(today), null, 2) + "\n"
+);
+console.log("generated dist/latest.json");
 
 await rm(serverDir, { recursive: true, force: true });
